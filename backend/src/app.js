@@ -28,6 +28,10 @@ app.get("/health", async (_req, res) => {
   res.json({ status: "ok" });
 });
 
+app.get("/version", (_req, res) => {
+  res.json({ version: "2.0" });
+});
+
 app.use("/api/auth", authRoutes);
 app.use("/api/storage", storageRoutes);
 app.use("/api/files", filesRoutes);
