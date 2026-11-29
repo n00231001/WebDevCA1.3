@@ -6,10 +6,6 @@ import app from "../../src/app.js";
 import { beforeEach, describe, expect, test } from "vitest";
 import { resetDatabase } from "../helpers/database.js";
 
-import { db } from "../../src/db.js";
-import { users, files } from "../../src/schema.js";
-import { eq } from "drizzle-orm";
-
 beforeEach(async () => {
   await resetDatabase();
 });

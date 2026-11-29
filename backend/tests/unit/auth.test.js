@@ -41,9 +41,3 @@ describe("Registration validation", () => {
     expect(result.success).toBe(expected);
   });
 });
-
-async function countNotes(loadNotes) {
-  const notes = await loadNotes();
-  return notes.length;
-}
-
