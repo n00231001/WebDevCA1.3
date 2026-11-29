@@ -2,7 +2,6 @@ import express from "express";
 import helmet from "helmet";
 import cors from "cors";
 import config from "./config.js";
-import { pool } from "./db.js";
 import authRoutes from "./routes/auth.routes.js";
 import storageRoutes from "./routes/storage.routes.js";
 import filesRoutes from "./routes/files.routes.js";
@@ -23,9 +22,8 @@ app.use(cors({ origin: config.CORS_ORIGIN }));
 app.use(express.json());
 
 // Health check. Also checks that the API can reach the database.
-app.get("/health", async (_req, res) => {
-  await pool.query("SELECT 1");
-  res.json({ status: "ok" });
+app.get("/health", (_req, res) => {
+  res.status(500).send("broken");
 });
 
 app.use("/api/auth", authRoutes);
