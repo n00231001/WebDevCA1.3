@@ -3,7 +3,6 @@ import { HttpError } from "../utils/httpError.js";
 
 // GET /api/files?q=...&starred=true&sort=name&order=asc
 export async function listFiles(req, res) {
-  console.log("listFiles", req.query);
   const files = await filesService.listFiles(req.user.internalId, {
     search: req.query.q,
     starredOnly: req.query.starred === "true",
@@ -14,12 +13,18 @@ export async function listFiles(req, res) {
 }
 
 // POST /api/files
+// POST /api/files
 export async function uploadFiles(req, res) {
   if (!req.files || req.files.length === 0) {
     throw new HttpError(400, "Choose at least one file to upload");
   }
 
   const files = await filesService.addFiles(req.user.internalId, req.files);
+
+  for (const file of files) {
+    req.log.info({ file_id: file.id }, "File uploaded successfully");
+  }
+
   res.status(201).json(files);
 }
 
