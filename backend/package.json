@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "node --watch --env-file-if-exists=.env --import ./src/instrumentation.js src/server.js",
-    "start": "node --env-file-if-exists=.env src/server.js",
+    "start": "node --env-file-if-exists=.env --import ./src/instrumentation.js src/server.js",
     "db:seed": "node --env-file-if-exists=.env db/seed.js",
     "lint": "eslint .",
     "format": "prettier --write .",
