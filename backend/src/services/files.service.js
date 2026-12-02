@@ -6,6 +6,10 @@ import { HttpError } from "../utils/httpError.js";
 import * as authService from "./auth.service.js";
 import * as storageService from "./storage.service.js";
 
+import { trace } from "@opentelemetry/api";
+
+const tracer = trace.getTracer("dropbox-api");
+
 const SORT_COLUMNS = {
   name: files.name,
   size_bytes: files.size_bytes,
@@ -39,11 +43,19 @@ export async function listFiles(
     .where(and(...conditions)) // and() needs every condition to match
     .orderBy(sortDirection(sortColumn), desc(files.id));
 
-  const results = [];
-  for (const file of rows) {
-    results.push(await formatFile(file));
+  return await tracer.startActiveSpan("add file links", async (span) => {
+  span.setAttribute("files.count", rows.length);
+
+  try {
+    const results = [];
+    for (const file of rows) {
+      results.push(await formatFile(file));
+    }
+    return results;
+  } finally {
+    span.end();
   }
-  return results;
+});
 }
 
 // Saves the details of files that Multer has already put in storage.
