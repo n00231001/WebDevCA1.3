@@ -5,6 +5,8 @@ import { validate } from "../middleware/validate.middleware.js";
 import { upload } from "../services/storage.service.js";
 import { updateFileSchema } from "../schemas/files.schemas.js";
 
+import { filesRateLimit } from "../rate-limit.js";
+
 const router = Router();
 
 // Every route in this file needs a logged in user.
@@ -13,7 +15,12 @@ router.use(requireAuth);
 router.get("/", filesController.listFiles);
 
 // upload.array("files", 10) accepts up to 10 files from "files"
-router.post("/", upload.array("files", 10), filesController.uploadFiles);
+router.post(
+  "/",
+  filesRateLimit,
+  upload.array("files", 10),
+  filesController.uploadFiles
+);
 
 router.patch("/:id", validate(updateFileSchema), filesController.updateFile);
 router.delete("/:id", filesController.deleteFile);

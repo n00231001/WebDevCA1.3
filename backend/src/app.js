@@ -15,6 +15,9 @@ import { pinoHttp } from "pino-http";
 import { logger } from "./logger.js";
 
 const app = express();
+// How many proxies sit in front of the app. Express uses this to find the
+// client's IP address in the X-Forwarded-For header.
+app.set("trust proxy", Number(process.env.TRUST_PROXY) || 0);
 
 // Logs one line for every request, once its response has been sent
 app.use(
